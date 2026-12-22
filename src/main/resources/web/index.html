@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Delivery Route and Resource Optimization System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M4 10 16 3l12 7v4L16 7 4 14zM28 22 16 29 4 22v-4l12 7 12-7z" fill="currentColor"/></svg>
+    LogiSmart
+  </a>
+  <div class="links">
+    <a href="#screen-data" data-nav="screen-data">Data</a>
+    <a href="#screen-controls" data-nav="screen-controls">Controls</a>
+    <a href="#screen-kpi" data-nav="screen-kpi" data-needs-run="1">Results</a>
+    <a href="#screen-plan" data-nav="screen-plan" data-needs-run="1">Plan</a>
+  </div>
+  <button class="pill dark small" id="nav-run" type="button">Run optimization</button>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-top">
+    <div class="hero-left">
+      <p class="eyebrow">Trusted Movement</p>
+      <p class="sub">Project MSDS-MINOR-OPT-001 for LogiSmart India. We group orders into fewer, fuller trips so every vehicle does more with less distance.</p>
+      <button class="pill dark" id="hero-run" type="button">Get started <span aria-hidden="true">&rarr;</span></button>
+    </div>
+    <div class="hero-right">
+      <h1>Moving goods smarter<br><span>across every destination</span></h1>
+      <p class="sub">A greedy route planner with priority handling, multi-drop trips and fleet rules. Change the controls and see the plan change.</p>
+    </div>
+  </div>
+
+  <div class="stage">
+    <svg viewBox="0 0 900 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="glow" cx="50%" cy="50%" r="60%">
+          <stop offset="0" stop-color="#c6f432" stop-opacity=".22"/><stop offset="1" stop-color="#c6f432" stop-opacity="0"/>
+        </radialGradient>
+        <path id="p1" d="M450 150 C 360 90, 250 70, 150 70"/>
+        <path id="p2" d="M450 150 C 540 60, 680 60, 760 80"/>
+        <path id="p3" d="M450 150 C 380 220, 260 240, 170 235"/>
+        <path id="p4" d="M450 150 C 560 230, 690 230, 770 225"/>
+      </defs>
+      <rect width="900" height="300" fill="url(#glow)"/>
+      <g class="routes" fill="none" stroke="#c6f432" stroke-width="1.6" stroke-linecap="round">
+        <use href="#p1"/><use href="#p2"/><use href="#p3"/><use href="#p4"/>
+      </g>
+      <g fill="#c6f432">
+        <circle r="4"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+        <circle r="4"><animateMotion dur="3.8s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+        <circle r="4"><animateMotion dur="4.4s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+        <circle r="4"><animateMotion dur="3.5s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
+      </g>
+      <g font-family="Inter,sans-serif" font-size="12" fill="#fff" text-anchor="middle">
+        <circle cx="150" cy="70" r="9" fill="#fff"/><text x="150" y="50">North Hub</text>
+        <circle cx="760" cy="80" r="9" fill="#fff"/><text x="760" y="60">East Hub</text>
+        <circle cx="170" cy="235" r="9" fill="#fff"/><text x="170" y="265">West Hub</text>
+        <circle cx="770" cy="225" r="9" fill="#fff"/><text x="770" y="255">South Hub</text>
+        <circle cx="450" cy="150" r="13" fill="#c6f432"><animate attributeName="r" values="13;18;13" dur="2.4s" repeatCount="indefinite"/></circle>
+        <text x="450" y="188">Central depot</text>
+      </g>
+    </svg>
+    <div class="chips">
+      <div class="chip"><b id="h-orders">-</b><span>orders to plan</span></div>
+      <div class="chip"><b id="h-veh">-</b><span>vehicles ready</span></div>
+      <div class="chip"><b id="h-km">-</b><span>km today</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="statement reveal">
+    <p><b>We take 1,800 separate deliveries and turn them into a few hundred smart trips.</b>
+    <span>Orders are sorted by priority and time window, then packed into the cheapest vehicle that can carry them, one nearby stop after another.</span></p>
+  </section>
+
+  <!-- SCREEN 1: DATA SUMMARY -->
+  <section class="card reveal" id="screen-data">
+    <h2><span class="step">1</span> Data summary and validation</h2>
+    <div id="data-tiles" class="tiles stats"><p class="muted">Loading data...</p></div>
+    <div class="grid3" id="data-tables"></div>
+    <details>
+      <summary id="issues-summary">Validation messages</summary>
+      <div id="issues-list" class="issues"></div>
+    </details>
+  </section>
+
+  <!-- SCREEN 2: CONTROLS -->
+  <section class="card reveal" id="screen-controls">
+    <h2><span class="step">2</span> Optimization controls</h2>
+    <div class="scen">
+      <span class="muted">Quick scenarios:</span>
+      <button type="button" class="chipbtn" data-s="default">Default plan</button>
+      <button type="button" class="chipbtn" data-s="same">Same-size vehicles only</button>
+      <button type="button" class="chipbtn" data-s="nop">Ignore priority</button>
+      <button type="button" class="chipbtn" data-s="single">One order per trip</button>
+    </div>
+    <div class="controls">
+      <label>Average speed (km/h)
+        <input type="number" id="c-speed" value="30" min="5" max="80" step="1"></label>
+      <label>Distance between stops in the same zone (km)
+        <input type="number" id="c-hop" value="2" min="0" max="20" step="0.5"></label>
+      <label>Planning period limit (days)
+        <input type="number" id="c-days" value="30" min="1" max="60" step="1"></label>
+    </div>
+    <div class="switches">
+      <label class="switch"><input type="checkbox" id="c-priority" checked><i></i> High priority orders first</label>
+      <label class="switch"><input type="checkbox" id="c-multi" checked><i></i> Deliver several orders in one trip</label>
+      <label class="switch"><input type="checkbox" id="c-larger" checked><i></i> Allow a bigger vehicle to take smaller orders</label>
+    </div>
+    <div class="runrow">
+      <button id="run-btn" class="pill dark" type="button"><span class="spin" hidden></span><span id="run-label">Run optimization</span></button>
+      <span id="run-status" class="muted"></span>
+    </div>
+    <div id="run-error" class="error" hidden></div>
+  </section>
+
+  <!-- SCREEN 3: KPI COMPARISON -->
+  <section class="card reveal" id="screen-kpi" hidden>
+    <h2><span class="step">3</span> Baseline vs optimized KPIs</h2>
+    <div id="kpi-headline" class="tiles stats"></div>
+    <table id="kpi-table"></table>
+    <p class="note" id="kpi-note"></p>
+    <h3>Optimized plan by day</h3>
+    <table id="day-table"></table>
+  </section>
+
+  <!-- SCREEN 4: PLAN -->
+  <section class="card reveal" id="screen-plan" hidden>
+    <h2><span class="step">4</span> Optimized delivery plan</h2>
+    <div class="filters">
+      <label>Day <select id="f-day"></select></label>
+      <label>Hub <select id="f-hub"></select></label>
+      <label>Vehicle type <select id="f-type"></select></label>
+      <span id="plan-count" class="muted"></span>
+    </div>
+    <div class="tablewrap"><table id="plan-table"></table></div>
+    <button id="more-btn" type="button" class="pill light" hidden>Show more trips</button>
+  </section>
+
+  <!-- SCREEN 5: NOT PLANNED -->
+  <section class="card reveal" id="screen-unalloc" hidden>
+    <h2><span class="step">5</span> Orders that could not be planned</h2>
+    <div id="unalloc-body"></div>
+  </section>
+</main>
+
+<footer>Prototype for the MSc Data Science minor project. Data is anonymised and modified for academic use.</footer>
+<script src="/app.js"></script>
+</body>
+</html>
