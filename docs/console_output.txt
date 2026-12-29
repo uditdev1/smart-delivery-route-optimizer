@@ -1,0 +1,14 @@
+Orders valid: 1800 | rejected: 0
+Vehicles usable: 47 | not available: 5 | rejected: 0
+
+KPI                                Baseline      Optimized       Change
+Total distance (km)                 77599.0        29540.2       -61.9%
+Estimated cost (INR)               789636.4       325069.0       -58.8%
+Total vehicle time (min)           176138.6        82646.6       -53.1%
+Working days needed (days)              9.0            6.0       -33.3%
+Vehicle load utilisation (%)           24.7           82.0    +57.2 pts
+Orders planned (%)                    100.0          100.0     +0.0 pts
+On-time deliveries (%)                 67.9           93.8    +25.9 pts
+Average delay (min)                     8.8            8.7        -0.4%
+
+Trips: 450 | planned orders: 1800 | not planned: 0
