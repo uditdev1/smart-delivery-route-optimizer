@@ -1,0 +1,16 @@
+services:
+  optimizer:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: "8080"
+      DATA_DIR: "/app/data"
+    # Data can be replaced without rebuilding the image:
+    # volumes:
+    #   - ./data:/app/data:ro
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 512M
